@@ -4,8 +4,8 @@ class_name Enemy
 
 const speed = 80
 var is_enemy_chase: bool = true
-var health: int = 20 #health bar sit
-var health_max = 100
+var health: int = 75 #health bar sit
+var health_max = 75
 var health_min = 0
 
 @onready var sprite: Sprite2D = $Sprite2D
