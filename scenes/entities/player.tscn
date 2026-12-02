@@ -19,7 +19,7 @@ size = Vector2(14, 24)
 size = Vector2(18, 28)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ha3k7"]
-size = Vector2(20, 6)
+size = Vector2(20, 13)
 
 [sub_resource type="Animation" id="Animation_5ki56"]
 length = 0.001
@@ -204,7 +204,7 @@ collision_layer = 0
 collision_mask = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=1817675574]
-position = Vector2(20, -1)
+position = Vector2(20, -1.5)
 shape = SubResource("RectangleShape2D_ha3k7")
 
 [node name="Sounds" type="Node" parent="." unique_id=1915223294]

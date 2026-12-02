@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dojr48acffvca" path="res://assets/scripts/main.gd" id="1_7jktm"]
 [ext_resource type="PackedScene" uid="uid://bmryjg6sseq82" path="res://scenes/entities/player.tscn" id="2_feb5d"]
-[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://scenes/entities/enemy.tscn" id="3_feb5d"]
 
 [node name="Game" type="Node2D" unique_id=656759787]
 script = ExtResource("1_7jktm")
@@ -18,9 +17,5 @@ position = Vector2(5, 5)
 zoom = Vector2(3.3, 3.3)
 limit_top = -140
 limit_bottom = 5
-
-[node name="Enemy" parent="." unique_id=898509981 instance=ExtResource("3_feb5d")]
-position = Vector2(331, -44)
-collision_layer = 2
 
 [editable path="CharacterBody2D"]

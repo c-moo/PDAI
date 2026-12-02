@@ -10,6 +10,8 @@ const LEVELS = [
 	
 	"res://scenes/levels/3rd_level.tscn",
 	
+	"res://scenes/levels/4th_level.tscn",
+	
 	"res://scenes/levels/level.tscn",
 ]
 
