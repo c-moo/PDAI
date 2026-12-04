@@ -2,7 +2,7 @@
 extends CharacterBody2D
 
 class_name Player
-@onready var audio_listener = $AudioListener2D
+
 @onready var jump_sound = $Sounds/jump_sound
 @onready var hurt_sound = $Sounds/hurt_sound
 @onready var coin_sound = $Sounds/coin_sound
