@@ -8,6 +8,10 @@ var health: int = 75 #health bar sit
 var health_max = 75
 var health_min = 0
 
+@onready var jump_sound = $Sounds/jump_sound
+@onready var hurt_sound = $Sounds/hurt_sound
+@onready var attack_sound = $Sounds/attack_sound
+
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var Ground_Detector: RayCast2D = $GroundDetector
 
@@ -42,9 +46,11 @@ func _physics_process(delta):
 	if is_on_floor() and !Ground_Detector.is_colliding() and !dead:
 		velocity.y = -125
 		direction *= -1
+		jump_sound.play()
 	if !dead and is_on_wall() and is_on_floor():
 		velocity.y = -125
 		direction *= -1
+		jump_sound.play()
 		
 	if Global.characterAlive:
 		is_enemy_chase = true
@@ -95,7 +101,7 @@ func take_damage(damage: int):
 		
 	health -= damage
 	taking_damage = true
-	
+	hurt_sound.play()
 	print("Enemy health: ", health)
 	if health <= 0:
 		health = 0
@@ -125,6 +131,7 @@ func attack_player_loop():
 		if Global.playerBody == null:
 			break
 		Global.playerBody.take_damage(damage_to_deal)
+		attack_sound.play()
 		print("Enemy dealt ", damage_to_deal, " damage")
 		await get_tree().create_timer(enemy_attack_cooldown).timeout
 	can_damage_player = true

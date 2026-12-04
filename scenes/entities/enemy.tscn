@@ -3,6 +3,9 @@
 [ext_resource type="Script" uid="uid://bcbjwxhywu5s2" path="res://assets/scripts/enemy.gd" id="1_4gyqm"]
 [ext_resource type="Texture2D" uid="uid://bgawg4ixjvyq1" path="res://assets/enemies/enemy1.jpg" id="2_qi2p4"]
 [ext_resource type="PackedScene" uid="uid://dy3877mcx2su5" path="res://healthbar.tscn" id="3_ktqfp"]
+[ext_resource type="AudioStream" uid="uid://6idmqrmus4ag" path="res://sounds/jump.wav" id="4_hlb8m"]
+[ext_resource type="AudioStream" uid="uid://d0wwdw0pe15dh" path="res://sounds/hurt.wav" id="5_4fpkd"]
+[ext_resource type="AudioStream" uid="uid://dy3lvur5knlbr" path="res://sounds/tap.wav" id="6_wqw0c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ha3k7"]
 size = Vector2(27, 22)
@@ -58,6 +61,25 @@ metadata/_edit_use_anchors_ = true
 [node name="GroundDetector" type="RayCast2D" parent="." unique_id=622258106]
 position = Vector2(23, 8)
 target_position = Vector2(0, 12)
+
+[node name="Sounds" type="Node" parent="." unique_id=1516849661]
+
+[node name="jump_sound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=992925205]
+stream = ExtResource("4_hlb8m")
+volume_db = -25.0
+pitch_scale = 0.5
+max_distance = 1000.0
+
+[node name="hurt_sound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=779265103]
+stream = ExtResource("5_4fpkd")
+volume_db = -25.0
+max_distance = 100.0
+
+[node name="attack_sound" type="AudioStreamPlayer2D" parent="Sounds" unique_id=1637929453]
+stream = ExtResource("6_wqw0c")
+volume_db = -25.0
+pitch_scale = 0.5
+max_distance = 1000.0
 
 [connection signal="area_entered" from="HitboxEnemy" to="." method="_on_hitbox_enemy_area_entered"]
 [connection signal="area_entered" from="DamageAreaEnemy" to="." method="_on_damage_area_enemy_area_entered"]
