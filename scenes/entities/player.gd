@@ -280,6 +280,9 @@ func reset_damage_cooldown():
 	if !dead:
 		can_take_damage = true
 
+func lagerHealth(amount:int) ->void:
+	health = min(health + amount, health_max)
+
 
 func _ready():
 	Global.playerBody = self
