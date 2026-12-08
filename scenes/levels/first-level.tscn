@@ -193,7 +193,4 @@ collision_mask = 1
 shape = SubResource("WorldBoundaryShape2D_tn83y")
 
 [node name="Enemy" parent="." unique_id=898509981 instance=ExtResource("6_ugy8c")]
-position = Vector2(1270, -34)
-
-[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("7_bwbpv")]
-position = Vector2(2240, -111)
+position = Vector2(1271, -33)
