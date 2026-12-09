@@ -172,7 +172,7 @@ _data = {
 &"wall": SubResource("Animation_ogpgs")
 }
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=541745859]
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=541745859 groups=["Player"]]
 script = ExtResource("1_08t41")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=319896125]

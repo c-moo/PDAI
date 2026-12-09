@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://dx3u2n8agyfok" path="res://scenes/killzone.tscn" id="3_kgjob"]
 [ext_resource type="Texture2D" uid="uid://u6c4td4kbtpy" path="res://graphics/deep_purple.png" id="3_ugy8c"]
 [ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://scenes/entities/enemy.tscn" id="6_ugy8c"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="7_bwbpv"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5qyo0"]
 texture = ExtResource("1_n8flv")
