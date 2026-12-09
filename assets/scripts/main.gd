@@ -2,17 +2,17 @@ extends Node
 
 const LEVELS = [
 	
-	"res://scenes/levels/4th_level.tscn",
-	
 	"res://scenes/levels/first-level.tscn",
 	
 	"res://scenes/levels/2nd-level.tscn",
 	
 	"res://scenes/levels/3rd_level.tscn",
 	
+	"res://scenes/levels/4th_level.tscn",
 	
+	"res://scenes/levels/5th_level.tscn",
 	
-	"res://scenes/levels/level.tscn",
+	"res://scenes/levels/victory_map.tscn",
 ]
 
 var current_index = 0

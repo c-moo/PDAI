@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bebp6bo1ogw6t" path="res://assets/sprites/JumpsNPipes_Tileset.png" id="1_yc4ce"]
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_e5gx5"]
 [ext_resource type="PackedScene" uid="uid://dx3u2n8agyfok" path="res://scenes/killzone.tscn" id="3_ct68p"]
-[ext_resource type="Texture2D" uid="uid://u6c4td4kbtpy" path="res://graphics/deep_purple.png" id="3_ipb35"]
+[ext_resource type="Texture2D" uid="uid://c2wtahanyjubu" path="res://graphics/tunnel-oil-paint.png" id="3_e5gx5"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pvf4q"]
 texture = ExtResource("1_yc4ce")
@@ -352,7 +352,7 @@ layer = -1
 script = ExtResource("2_e5gx5")
 
 [node name="TextureRect" type="TextureRect" parent="Background" unique_id=793933602]
-texture = ExtResource("3_ipb35")
+texture = ExtResource("3_e5gx5")
 expand_mode = 1
 metadata/_edit_use_anchors_ = true
 
