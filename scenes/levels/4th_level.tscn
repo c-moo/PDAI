@@ -165,6 +165,7 @@ shape = SubResource("WorldBoundaryShape2D_ha3k7")
 
 [node name="Timer" type="Timer" parent="Killzone" unique_id=1150437217]
 wait_time = 0.6
+one_shot = true
 
 [node name="Enemy" parent="." unique_id=898509981 instance=ExtResource("4_yefyg")]
 position = Vector2(1277, -24)

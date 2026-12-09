@@ -2,7 +2,7 @@ extends Node
 
 const LEVELS = [
 	
-	
+	"res://scenes/levels/4th_level.tscn",
 	
 	"res://scenes/levels/first-level.tscn",
 	
@@ -10,7 +10,7 @@ const LEVELS = [
 	
 	"res://scenes/levels/3rd_level.tscn",
 	
-	"res://scenes/levels/4th_level.tscn",
+	
 	
 	"res://scenes/levels/level.tscn",
 ]
@@ -30,8 +30,14 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
+	
+func respawn() -> void:
+	await get_tree().create_timer(1).timeout
+	load_level(current_index)
+
 
 func load_level(index: int) -> void:
+	print(Time.get_ticks_msec(), " load_level(", index, ")")
 	for child in world.get_children():
 		child.queue_free()
 
@@ -63,3 +69,4 @@ func _on_level_completed() -> void:
 	if current_index + 1 < LEVELS.size():
 		await get_tree().create_timer(1.0).timeout
 		load_level(current_index + 1)
+		
