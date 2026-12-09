@@ -2,20 +2,20 @@ extends Node
 
 const LEVELS = [
 	
-	
-	
 	"res://scenes/levels/first-level.tscn",
 	
 	"res://scenes/levels/2nd-level.tscn",
-	
+		
 	"res://scenes/levels/3rd_level.tscn",
 	
 	"res://scenes/levels/4th_level.tscn",
 	
-	"res://scenes/levels/level.tscn",
+	"res://scenes/levels/5th_level.tscn",
+	
+	"res://scenes/levels/6th_level.tscn"
 ]
 
-var current_index = 0
+var current_index: int = 0
 
 @onready var world: Node = $World
 @onready var player: Player = $CharacterBody2D
@@ -23,15 +23,18 @@ var current_index = 0
 # Called when the node enters the scene tree for the first time.
 
 func _ready() -> void:
-	load_level(0)
-
-
+	load_level(current_index)
+	player.respawn.connect(respawn)
+	
+func respawn() -> void: 
+	await get_tree().create_timer(1.0).timeout
+	load_level(current_index)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
 
-func load_level(index: int) -> void:
+func load_level(index: int) -> int:
 	for child in world.get_children():
 		child.queue_free()
 
@@ -56,7 +59,7 @@ func load_level(index: int) -> void:
 		level.level_completed.connect(_on_level_completed)
 	else:
 		push_warning("Level has no level_completed signal: " + LEVELS[index])
-
+	return 0;
 
 
 func _on_level_completed() -> void:

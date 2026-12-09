@@ -57,7 +57,7 @@ var can_take_damage: bool = true
 var is_attacking: bool = false
 var can_attack: bool = true
 var hit_enemies: Array[Enemy] = []
-
+signal respawn
 
 func get_input():
 	direction_x = Input.get_axis("left", "right")
@@ -268,6 +268,7 @@ func take_damage(damage):
 		dead = true
 		Global.characterAlive = false
 		print("dead")
+		respawn.emit()
 		return
 
 	reset_damage_cooldown()

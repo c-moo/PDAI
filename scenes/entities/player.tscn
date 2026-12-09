@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bmryjg6sseq82"]
 
 [ext_resource type="Script" uid="uid://dpsdew4ixkdha" path="res://scenes/entities/player.gd" id="1_08t41"]
-[ext_resource type="Texture2D" uid="uid://bbm8k0mllq3kk" path="res://graphics/a07f1bdd-8bc3-477e-9816-e63e23741145.png" id="1_ucweq"]
 [ext_resource type="AudioStream" uid="uid://6idmqrmus4ag" path="res://sounds/jump.wav" id="3_1ie0h"]
 [ext_resource type="AudioStream" uid="uid://d0wwdw0pe15dh" path="res://sounds/hurt.wav" id="4_42nxq"]
 [ext_resource type="AudioStream" uid="uid://dvbkwegqntcuq" path="res://sounds/coin.wav" id="5_d4qa6"]
@@ -186,11 +185,6 @@ position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=852629338]
 shape = SubResource("RectangleShape2D_vr3we")
-
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2087655174]
-position = Vector2(-4.7683716e-07, 1.9073486e-06)
-scale = Vector2(0.011214115, 0.019138755)
-texture = ExtResource("1_ucweq")
 
 [node name="CharacterHitbox" type="Area2D" parent="." unique_id=1934439687]
 collision_layer = 2
