@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://b52ny2fhblrim"]
+
+[ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="1_mbntq"]
+[ext_resource type="Texture2D" uid="uid://dbouqkyhpococ" path="res://graphics/youwin.png" id="2_0erac"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tn83y"]
+distance = -16.0
+
+[node name="victory_map" type="Node2D" unique_id=1445801193]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1398547268]
+position = Vector2(36, 0)
+shape = SubResource("WorldBoundaryShape2D_tn83y")
+
+[node name="Background" type="CanvasLayer" parent="." unique_id=1478939644]
+layer = -1
+script = ExtResource("1_mbntq")
+
+[node name="TextureRect" type="TextureRect" parent="Background" unique_id=2033963319]
+texture = ExtResource("2_0erac")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="PlayerSpawn" type="Marker2D" parent="Background/TextureRect" unique_id=2076865702]
+position = Vector2(-5, -90)
+
+[node name="TileMap" type="TileMap" parent="." unique_id=648089723]
+format = 2
