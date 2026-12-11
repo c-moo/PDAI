@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_e5gx5"]
 [ext_resource type="PackedScene" uid="uid://dx3u2n8agyfok" path="res://scenes/killzone.tscn" id="3_ct68p"]
 [ext_resource type="Texture2D" uid="uid://c2wtahanyjubu" path="res://graphics/tunnel-oil-paint.png" id="3_e5gx5"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="6_ipb35"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_pvf4q"]
 texture = ExtResource("1_yc4ce")
@@ -380,3 +381,6 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=614810793]
 shape = SubResource("WorldBoundaryShape2D_tn83y")
+
+[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_ipb35")]
+position = Vector2(727, -60)
