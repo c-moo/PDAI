@@ -12,13 +12,10 @@
 [ext_resource type="Texture2D" uid="uid://buuuhmgkt7ov1" path="res://graphics/paw.png" id="9_n5sgd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vr3we"]
-size = Vector2(14, 24)
+size = Vector2(12, 23)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vnuri"]
-size = Vector2(18, 28)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha3k7"]
-size = Vector2(20, 13)
+size = Vector2(18, 27)
 
 [sub_resource type="Animation" id="Animation_5ki56"]
 length = 0.001
@@ -171,6 +168,9 @@ _data = {
 &"wall": SubResource("Animation_ogpgs")
 }
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ha3k7"]
+size = Vector2(20, 13)
+
 [node name="CharacterBody2D" type="CharacterBody2D" unique_id=541745859]
 script = ExtResource("1_08t41")
 
@@ -184,6 +184,7 @@ limit_bottom = 40
 position_smoothing_enabled = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=852629338]
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_vr3we")
 
 [node name="CharacterHitbox" type="Area2D" parent="." unique_id=1934439687]
@@ -191,15 +192,8 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterHitbox" unique_id=838305767]
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_vnuri")
-
-[node name="DamageZone" type="Area2D" parent="." unique_id=704491951]
-collision_layer = 0
-collision_mask = 8
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageZone" unique_id=1817675574]
-position = Vector2(20, -1.5)
-shape = SubResource("RectangleShape2D_ha3k7")
 
 [node name="Sounds" type="Node" parent="." unique_id=1915223294]
 
@@ -239,10 +233,20 @@ texture = ExtResource("8_73kkf")
 position = Vector2(-1.46, -0.46000004)
 texture = ExtResource("6_c5rqy")
 
+[node name="DamageZone" type="Area2D" parent="body" unique_id=704491951]
+position = Vector2(72.99999, 23.000002)
+scale = Vector2(50, 50)
+collision_layer = 0
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="body/DamageZone" unique_id=1817675574]
+position = Vector2(20, -1)
+shape = SubResource("RectangleShape2D_ha3k7")
+
 [node name="Healthbar" parent="." unique_id=452027499 instance=ExtResource("7_ss7kx")]
 offset_left = -7.0
 offset_top = -16.0
 offset_right = 7.0
 offset_bottom = -13.0
 
-[connection signal="area_entered" from="DamageZone" to="." method="_on_damage_area_area_entered"]
+[connection signal="area_entered" from="body/DamageZone" to="." method="_on_damage_area_area_entered"]

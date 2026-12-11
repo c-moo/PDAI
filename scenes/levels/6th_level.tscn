@@ -907,3 +907,6 @@ tile_set = SubResource("TileSet_l101n")
 
 [node name="PlayerSpawn" type="Marker2D" parent="." unique_id=1141627164]
 position = Vector2(16, -31)
+
+[node name="EnemySpawn" type="Marker2D" parent="." unique_id=777468830]
+position = Vector2(697, -76)

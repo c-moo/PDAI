@@ -99,7 +99,7 @@ func take_damage(damage: int):
 		
 	if dead:
 		apply_knockback()
-		return
+		return	
 		
 	health -= damage
 	taking_damage = true

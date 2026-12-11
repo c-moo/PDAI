@@ -11,6 +11,7 @@ class_name Player
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var body: Node2D = $body
 
+
 var direction_x: float
 
 @export var MOVEMENT_MULTIPLIER: float = 0.5
@@ -173,14 +174,16 @@ func wall_jump() -> void:
 
 	# Face away from the wall.
 	body.scale.x = sign(wall_direction) * abs(body.scale.x)
-
+	
 func update_facing() -> void:
 
 	if direction_x > 0:
 		body.scale.x = abs(body.scale.x)
-
+	
+		
 	elif direction_x < 0:
 		body.scale.x = -abs(body.scale.x)
+		
 		
 func _physics_process(delta: float) -> void:
 
@@ -206,7 +209,6 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		jumps_left = MAX_JUMPS
 
-	Global.playerHitbox = $CharacterHitbox
 
 
 
@@ -218,8 +220,8 @@ func attack():
 	is_attacking = true
 
 	hit_enemies.clear()
-
-	for area in $DamageZone.get_overlapping_areas():
+	
+	for area in $body/DamageZone.get_overlapping_areas():
 		damage_enemy(area)
 		attack_sound.play()
 
@@ -284,7 +286,7 @@ func reset_damage_cooldown():
 
 func _ready():
 	Global.playerBody = self
-	Global.playerDamageZone = $DamageZone
+	Global.playerDamageZone = $body/DamageZone
 	Global.playerHitbox = $CharacterHitbox
 	animation_player.play("idle")
 	dead = false

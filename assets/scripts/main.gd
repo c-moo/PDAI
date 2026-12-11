@@ -18,16 +18,18 @@ const LEVELS = [
 var current_index: int = 0
 
 @onready var world: Node = $World
-@onready var player: Player = $CharacterBody2D
-
+@onready var player: Player = $Player
+@onready var enemy: Enemy = $Enemy
 # Called when the node enters the scene tree for the first time.
 
 func _ready() -> void:
 	load_level(current_index)
-	player.respawn.connect(respawn)
+	player.respawn.connect(reset)
 	
-func respawn() -> void: 
+func reset() -> void: 
 	await get_tree().create_timer(1.0).timeout
+	enemy.queue_free()
+	
 	load_level(current_index)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -49,6 +51,12 @@ func load_level(index: int) -> int:
 	if spawn:
 		player.global_position = spawn.global_position
 		player.velocity = Vector2.ZERO
+
+	var enemy_spawn = level.get_node_or_null("EnemySpawn")
+	print("spawn found: ", enemy_spawn != null)
+	if enemy_spawn:
+		enemy.global_position = enemy_spawn.global_position
+		enemy.velocity = Vector2.ZERO
 
 	var exit = level.get_node_or_null("Exit")
 	print("player at: ", player.global_position)
