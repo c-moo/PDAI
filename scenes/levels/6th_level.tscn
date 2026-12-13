@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_7abj5"]
 [ext_resource type="Texture2D" uid="uid://dqw3ugjx1orr2" path="res://assets/sprites/tf_jungle_tileset.png" id="2_xyucq"]
 [ext_resource type="Texture2D" uid="uid://cotwmp1l7f5jj" path="res://graphics/jungle.png" id="3_7abj5"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="6_rcams"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_6r0q6"]
 
@@ -945,3 +946,6 @@ position = Vector2(22, -34)
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=777468830]
 position = Vector2(579, -73)
+
+[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_rcams")]
+position = Vector2(438, -9)

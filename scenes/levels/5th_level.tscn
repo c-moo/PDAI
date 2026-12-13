@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://3wspejdhw1nv" path="res://assets/scripts/5th_level.gd" id="1_pb13e"]
 [ext_resource type="PackedScene" uid="uid://dx3u2n8agyfok" path="res://scenes/killzone.tscn" id="2_chjom"]
 [ext_resource type="Texture2D" uid="uid://bdn2k6akoy3yo" path="res://graphics/snow-level.jpg" id="3_pb13e"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="6_xxq5e"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_12yp7"]
 size = Vector2(20, 419)
@@ -212,3 +213,6 @@ shape = SubResource("WorldBoundaryShape2D_ruw3k")
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=1802823498]
 position = Vector2(362, -55)
+
+[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_xxq5e")]
+position = Vector2(1353, -111)

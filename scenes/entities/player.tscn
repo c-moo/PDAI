@@ -171,7 +171,7 @@ _data = {
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ha3k7"]
 size = Vector2(20, 13)
 
-[node name="CharacterBody2D" type="CharacterBody2D" unique_id=541745859]
+[node name="Player" type="CharacterBody2D" unique_id=541745859 groups=["Player"]]
 script = ExtResource("1_08t41")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=319896125]
@@ -248,5 +248,7 @@ offset_left = -7.0
 offset_top = -16.0
 offset_right = 7.0
 offset_bottom = -13.0
+
+[node name="Timer" type="Timer" parent="." unique_id=968919656]
 
 [connection signal="area_entered" from="body/DamageZone" to="." method="_on_damage_area_area_entered"]
