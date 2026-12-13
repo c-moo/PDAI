@@ -5,7 +5,6 @@
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_wmvm2"]
 [ext_resource type="Script" uid="uid://s3pib7ymsnwb" path="res://assets/scripts/killzone.gd" id="3_ibngs"]
 [ext_resource type="Texture2D" uid="uid://iy2q7jucgedy" path="res://graphics/dark_background.jpg" id="3_s0lya"]
-[ext_resource type="PackedScene" uid="uid://2oqfqxx5b61g" path="res://scenes/entities/enemy.tscn" id="4_yefyg"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ibngs"]
 texture = ExtResource("2_qeadp")
@@ -167,8 +166,8 @@ shape = SubResource("WorldBoundaryShape2D_ha3k7")
 wait_time = 0.6
 one_shot = true
 
-[node name="Enemy" parent="." unique_id=898509981 instance=ExtResource("4_yefyg")]
-position = Vector2(1277, -24)
+[node name="EnemySpawn" type="Marker2D" parent="." unique_id=853527808]
+position = Vector2(1269, -35)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
 [connection signal="timeout" from="Killzone/Timer" to="Killzone" method="_on_timer_timeout"]

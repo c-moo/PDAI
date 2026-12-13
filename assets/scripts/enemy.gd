@@ -46,10 +46,12 @@ func _physics_process(delta):
 	if is_on_floor() and !Ground_Detector.is_colliding() and !dead:
 		velocity.y = -125
 		direction *= -1
+		jump_sound.position = position
 		jump_sound.play()
 	if !dead and is_on_wall() and is_on_floor():
 		velocity.y = -125
 		direction *= -1
+		jump_sound.position = position
 		jump_sound.play()
 		
 	if Global.characterAlive:
@@ -97,10 +99,11 @@ func take_damage(damage: int):
 		
 	if dead:
 		apply_knockback()
-		return
+		return	
 		
 	health -= damage
 	taking_damage = true
+	hurt_sound.position = position
 	hurt_sound.play()
 	print("Enemy health: ", health)
 	if health <= 0:
@@ -131,6 +134,7 @@ func attack_player_loop():
 		if Global.playerBody == null:
 			break
 		Global.playerBody.take_damage(damage_to_deal)
+		attack_sound.position = position
 		attack_sound.play()
 		print("Enemy dealt ", damage_to_deal, " damage")
 		await get_tree().create_timer(enemy_attack_cooldown).timeout

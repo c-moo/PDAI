@@ -209,3 +209,6 @@ metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone" unique_id=702709687]
 shape = SubResource("WorldBoundaryShape2D_ruw3k")
+
+[node name="EnemySpawn" type="Marker2D" parent="." unique_id=1802823498]
+position = Vector2(362, -55)
