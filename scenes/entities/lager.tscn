@@ -1,21 +1,23 @@
 [gd_scene format=3 uid="uid://cg1mwyguw4vx0"]
 
-[ext_resource type="Texture2D" uid="uid://v8eatc6uujla" path="res://graphics/Screenshot 2026-11-02 142006.png" id="1_st8qq"]
 [ext_resource type="Script" uid="uid://c0ididovuh5m1" path="res://scenes/entities/lager.gd" id="1_udtdo"]
+[ext_resource type="Texture2D" uid="uid://dwuf0jd025qqa" path="res://graphics/healt.png" id="2_udtdo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vr3we"]
-size = Vector2(16, 23)
+size = Vector2(16, 30.555557)
 
 [node name="lager" type="Area2D" unique_id=1535600428]
+scale = Vector2(0.6, 0.6)
 script = ExtResource("1_udtdo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1544486381]
 position = Vector2(1.7881393e-07, 0.50000036)
 scale = Vector2(0.057142857, 0.06478873)
-texture = ExtResource("1_st8qq")
+texture = ExtResource("2_udtdo")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1911193893]
-position = Vector2(0, 0.5)
+position = Vector2(0, 0.83333373)
+scale = Vector2(0.6, 0.6)
 shape = SubResource("RectangleShape2D_vr3we")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

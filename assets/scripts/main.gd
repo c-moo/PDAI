@@ -23,11 +23,11 @@ var current_index: int = 0
 @onready var world: Node = $World
 @onready var player: Player = $Player
 @onready var enemy: Enemy = $Enemy
+var enemy_scene = preload("res://scenes/entities/enemy.tscn")
 # Called when the node enters the scene tree for the first time.
 
 func _ready() -> void:
 	load_level(current_index)
-	player.respawn.connect(reset)
 	
 func reset() -> void: 
 	await get_tree().create_timer(1.0).timeout
@@ -40,12 +40,12 @@ func _process(delta: float) -> void:
 	pass
 	
 func respawn() -> void:
-	await get_tree().create_timer(1).timeout
+	await get_tree().create_timer(0.5).timeout
 	load_level(current_index)
 
 
-
 func load_level(index: int) -> void:
+	
 	print(Time.get_ticks_msec(), " load_level(", index, ")")
 	for child in world.get_children():
 		child.queue_free()
@@ -61,13 +61,16 @@ func load_level(index: int) -> void:
 	if spawn:
 		player.global_position = spawn.global_position
 		player.velocity = Vector2.ZERO
-
+	
 	var enemy_spawn = level.get_node_or_null("EnemySpawn")
 	print("spawn found: ", enemy_spawn != null)
 	if enemy_spawn:
+		enemy.queue_free()
+		enemy = enemy_scene.instantiate()
+		add_child(enemy)
 		enemy.global_position = enemy_spawn.global_position
 		enemy.velocity = Vector2.ZERO
-
+	 	
 	var exit = level.get_node_or_null("Exit")
 	print("player at: ", player.global_position)
 	if exit:
@@ -77,7 +80,7 @@ func load_level(index: int) -> void:
 		level.level_completed.connect(_on_level_completed)
 	else:
 		push_warning("Level has no level_completed signal: " + LEVELS[index])
-	return 0;
+	
 
 
 func _on_level_completed() -> void:

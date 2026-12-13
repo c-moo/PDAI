@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_wmvm2"]
 [ext_resource type="Script" uid="uid://s3pib7ymsnwb" path="res://assets/scripts/killzone.gd" id="3_ibngs"]
 [ext_resource type="Texture2D" uid="uid://iy2q7jucgedy" path="res://graphics/dark_background.jpg" id="3_s0lya"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="6_wmvm2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ibngs"]
 texture = ExtResource("2_qeadp")
@@ -168,6 +169,9 @@ one_shot = true
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=853527808]
 position = Vector2(1269, -35)
+
+[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_wmvm2")]
+position = Vector2(793, -49)
 
 [connection signal="body_entered" from="Killzone" to="Killzone" method="_on_body_entered"]
 [connection signal="timeout" from="Killzone/Timer" to="Killzone" method="_on_timer_timeout"]

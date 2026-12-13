@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dx3u2n8agyfok" path="res://scenes/killzone.tscn" id="2_b2bih"]
 [ext_resource type="Script" uid="uid://hs22vrhb78fe" path="res://assets/scripts/background.gd" id="2_c3a2n"]
 [ext_resource type="Texture2D" uid="uid://d2ipc5o52cftt" path="res://graphics/sky_clouds.png" id="2_q4idw"]
+[ext_resource type="PackedScene" uid="uid://cg1mwyguw4vx0" path="res://scenes/entities/lager.tscn" id="6_yp1q7"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_b2bih"]
 texture = ExtResource("1_386gq")
@@ -175,3 +176,6 @@ shape = SubResource("WorldBoundaryShape2D_q4idw")
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=1817223065]
 position = Vector2(2088, -27)
+
+[node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_yp1q7")]
+position = Vector2(2558, -200)

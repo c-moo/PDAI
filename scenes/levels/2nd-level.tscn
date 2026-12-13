@@ -386,5 +386,4 @@ shape = SubResource("WorldBoundaryShape2D_tn83y")
 position = Vector2(2250, -39)
 
 [node name="lager" parent="." unique_id=1535600428 instance=ExtResource("6_ipb35")]
-position = Vector2(727, -60)
-
+position = Vector2(1475, -36)
