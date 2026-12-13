@@ -1,9 +1,9 @@
 extends Area2D
 
-var player: CharacterBody2D
+@export var Health_value: int = 25
 
-func _on_body_entered(body: CharacterBody2D) -> void:
-	player = body
-	player.coins += 1
-	print(player.coins)
+func _on_body_entered(body):
+	if body.is_in_group("Player"):
+		if body.has_method("lagerHealth"):
+			body.lagerHealth(Health_value)
 	queue_free()

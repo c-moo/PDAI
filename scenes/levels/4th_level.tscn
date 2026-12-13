@@ -164,6 +164,7 @@ shape = SubResource("WorldBoundaryShape2D_ha3k7")
 
 [node name="Timer" type="Timer" parent="Killzone" unique_id=1150437217]
 wait_time = 0.6
+one_shot = true
 
 [node name="EnemySpawn" type="Marker2D" parent="." unique_id=853527808]
 position = Vector2(1269, -35)

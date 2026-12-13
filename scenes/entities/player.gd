@@ -11,6 +11,8 @@ class_name Player
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var body: Node2D = $body
 
+@onready var respawnTimer: Timer = $Timer
+
 
 var direction_x: float
 
@@ -271,10 +273,18 @@ func take_damage(damage):
 		Global.characterAlive = false
 		print("dead")
 		respawn.emit()
+		respawnTimer.start()
+    
 		return
 
 	reset_damage_cooldown()
 
+func _on_timer_timeout():
+	get_tree().current_scene.respawn()
+	Global.characterAlive = true
+	health = health_max
+	dead = false
+	print("respawned")
 
 func reset_damage_cooldown():
 	can_take_damage = false
@@ -282,6 +292,9 @@ func reset_damage_cooldown():
 
 	if !dead:
 		can_take_damage = true
+
+func lagerHealth(amount:int) ->void:
+	health = min(health + amount, health_max)
 
 
 func _ready():
