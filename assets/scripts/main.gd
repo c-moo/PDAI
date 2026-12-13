@@ -12,7 +12,8 @@ const LEVELS = [
 	
 	"res://scenes/levels/5th_level.tscn",
 	
-	"res://scenes/levels/6th_level.tscn"
+	"res://scenes/levels/6th_level.tscn", 
+	
 ]
 
 var current_index: int = 0
